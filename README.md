@@ -17,7 +17,7 @@ Open the printed local URL. Static deployment output is `dist/`. The Site is reg
 
 - Four responsive views: overview, purchasing analysis, savings initiatives, data and integration.
 - A pharmacy purchasing review queue prioritizes changed savings evidence and meaningful acquisition price increases, with direct links to the item/account evidence. The latest selected invoice date remains visible.
-- 161 synthetic invoice/credit lines (99 core plus 62 account-mix lines), July–December 2026, 12 illustrative products, seven mapped sample accounts across three locations, five initiatives, and two sample finance reviews.
+- 173 synthetic invoice/credit lines (99 core, 62 account-mix, and 12 workflow examples), March 2026-January 2027, 14 illustrative products, seven mapped sample accounts across three locations, six initiatives, and two sample finance reviews.
 - Period, location, and account filters; text search; sortable purchasing columns; invoice evidence.
 - Create/edit initiatives, normalized per-base-unit baselines/targets, activation and effective dates, forecasts, observed savings, and local review evidence.
 - A synthetic X12 004010 810 interchange with three invoices/four lines and $924.40 total. Preview/import without downloads, or download and upload `.edi`, `.x12`, or `.txt` files.
@@ -76,7 +76,7 @@ Create savings initiative prepopulates a Proposed record from a comparable price
 
 Each new section and complete invoice document has View HTML and a downloadable static HTML snapshot. Six seed-data HTML previews are published under `dist/sections/`; expand View section HTML in each preview to inspect the original section markup. Rebuild previews with `node build-section-previews.mjs` after relevant changes. These preview files are static; all application actions remain in the main app.
 
-Validation: `node --test tests.mjs sticker-tests.mjs insight-tests.mjs account-mix-tests.mjs` (77 checks). Review notes and data remain browser-local. No proprietary CPS HTML, source code, assets, or real purchasing records were imported into this prototype; the comparison methods above are independently documented in this repository.
+Validation: `node --test tests.mjs sticker-tests.mjs insight-tests.mjs account-mix-tests.mjs workflow-tests.mjs` (77 checks). Review notes and data remain browser-local. No proprietary CPS HTML, source code, assets, or real purchasing records were imported into this prototype; the comparison methods above are independently documented in this repository.
 
 ## Pharmacy UX acceptance checklist
 
