@@ -1,4 +1,6 @@
+import {reconciledMeasurement} from './reconciliation.mjs';
 export const PERIODS = {
+  jan2027: {label:'Jan 2027 · reconciliation sample',start:'2027-01-01',end:'2027-01-31',priorStart:'2026-12-01',priorEnd:'2026-12-31',months:1},
   q4: {label:'Oct – Dec 2026',start:'2026-10-01',end:'2026-12-31',priorStart:'2026-07-01',priorEnd:'2026-09-30',months:3},
   q3: {label:'Jul – Sep 2026',start:'2026-07-01',end:'2026-09-30',priorStart:'2026-04-01',priorEnd:'2026-06-30',months:3},
   all: {label:'Jul – Dec 2026',start:'2026-07-01',end:'2026-12-31',priorStart:'2026-01-01',priorEnd:'2026-06-30',months:6}
@@ -32,7 +34,8 @@ export function groupRows(rows,prior=[]) {
 }
 export function measurement(initiative,rows,start='0000-01-01',end='9999-12-31') {
   if(initiative.measurementMode==='account-mix-planning')return {rows:[],baseline:0,actual:0,savings:0,units:0};
-  const matching=rows.filter(r=>scopeKey(r)===scopeKey(initiative)&&r.invoice_date>=initiative.start&&inRange(r,start,end));
+  if(initiative.measurementMode==='account-mix-reconciled')return reconciledMeasurement(initiative,rows,start,end);
+  const matching=rows.filter(r=>scopeKey(r)===scopeKey(initiative)&&r.invoice_date>=initiative.start&&inRange(r,start,end)).map(r=>{const share=1-(r.savingsReservedFraction||0);return {...r,package_quantity:r.package_quantity*share,net_amount:r.net_amount*share,attribution_share:share};}).filter(r=>r.attribution_share>0);
   const baseline=sum(matching,r=>initiative.baseline*r.package_quantity*r.units_per_package);
   const actual=sum(matching,r=>r.net_amount);
   return {rows:matching,baseline:moneyRound(baseline),actual:moneyRound(actual),savings:moneyRound(baseline-actual),units:sum(matching,r=>r.package_quantity*r.units_per_package)};

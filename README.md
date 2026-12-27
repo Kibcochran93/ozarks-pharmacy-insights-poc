@@ -8,7 +8,7 @@ Requires Node.js 22 or later. No package installation is needed.
 
 ```powershell
 node serve.mjs
-node --test tests.mjs sticker-tests.mjs insight-tests.mjs account-mix-tests.mjs
+node --test tests.mjs sticker-tests.mjs insight-tests.mjs account-mix-tests.mjs workflow-tests.mjs
 ```
 
 Open the printed local URL. Static deployment output is `dist/`. The Site is registered in `.openai/hosting.json`.
@@ -66,7 +66,7 @@ This prototype contains original source, synthetic data, and no copied proprieta
 
 ## Period comparison, price review, and invoice detail
 
-Purchasing analysis now opens with three original analysis sections plus the existing All purchasing view. Analysis windows accept separate prior and current ranges, with inclusive calendar-day normalization and non-overlap validation. Location and account filters apply to all sections. Reporting-period selection resets the analysis dates; custom analysis dates do not change the Savings reporting window. Missing historical data is shown as unavailable evidence rather than a zero-price baseline.
+Purchasing analysis includes period comparison, price-change review, invoice detail, account mix, new-product review, drug hierarchy, and the existing All purchasing view. Analysis windows accept separate prior and current ranges, with inclusive calendar-day normalization and non-overlap validation. Location and account filters apply to all sections. Reporting-period selection resets the analysis dates; custom analysis dates do not change the Savings reporting window. Missing historical data is shown as unavailable evidence rather than a zero-price baseline.
 
 Price-change review uses positive-invoice quantity-weighted package prices, compares the same item/account/location and pack mapping, and ranks findings by absolute annualized price impact. Current-window price impact is the price difference times positive current purchased packs; annualized impact scales that amount by 365/current days. Signed credits affect net spend and daily spend, while acquisition-price averages use positive purchases. Projections are separate from measured or reviewed savings.
 
@@ -74,9 +74,9 @@ Review finding opens prior and current invoice lines. Each line opens the comple
 
 Create savings initiative prepopulates a Proposed record from a comparable price finding. The suggested baseline and target use the higher/lower observed cost per base unit, monthly volume is annualized from the current-window positive quantity, and the default effective date is the day after the current analysis window. An owner and justification are required. No measured savings are claimed while Proposed. Existing initiatives can instead link the finding without changing their financial assumptions or finance review. Source windows and an invoice evidence snapshot are retained, and View source finding reopens the live analysis for that scope. One initiative per item/account/location remains enforced.
 
-Each new section and complete invoice document has View HTML and a downloadable static HTML snapshot. Four seed-data HTML previews are published under `dist/sections/`; expand View section HTML in each preview to inspect the original section markup. Rebuild previews with `node build-section-previews.mjs` after relevant changes. These preview files are static; all application actions remain in the main app.
+Each new section and complete invoice document has View HTML and a downloadable static HTML snapshot. Six seed-data HTML previews are published under `dist/sections/`; expand View section HTML in each preview to inspect the original section markup. Rebuild previews with `node build-section-previews.mjs` after relevant changes. These preview files are static; all application actions remain in the main app.
 
-Validation: `node --test tests.mjs sticker-tests.mjs insight-tests.mjs account-mix-tests.mjs` (59 checks). Review notes and data remain browser-local. No proprietary CPS HTML, source code, assets, or real purchasing records were imported into this prototype; the comparison methods above are independently documented in this repository.
+Validation: `node --test tests.mjs sticker-tests.mjs insight-tests.mjs account-mix-tests.mjs` (77 checks). Review notes and data remain browser-local. No proprietary CPS HTML, source code, assets, or real purchasing records were imported into this prototype; the comparison methods above are independently documented in this repository.
 
 ## Pharmacy UX acceptance checklist
 
@@ -119,6 +119,28 @@ Type cards show net spend and share of positive invoice spend; Other and Unmappe
 
 A mix finding opens both periods and complete invoices. It may link as supporting evidence to an existing initiative on its WAC origin account, preserving baseline, target, status, and review. Otherwise, a scenario uses a lower observed GPO/340B reference rate and a user-editable assumed quantity, capped at current-window WAC purchased units. The default quantity is an explicitly labeled 25% assumption. Rounded monthly units drive its forecast. Account eligibility, contract availability, inventory movement, and operational feasibility are unverified.
 
-New cross-account scenarios have measurementMode account-mix-planning, remain Proposed, and claim zero measured/reviewed savings. The measurement layer also enforces zero if an inconsistent status is supplied. This prototype does not reconcile account transfers or establish eligibility from purchasing data. View source mix finding restores the captured dates and location and clears the single-account filter so reference accounts remain visible. Scope uniqueness prevents another initiative for the same WAC item/account/location.
+New cross-account scenarios have measurementMode account-mix-planning, remain Proposed, and claim zero measured/reviewed savings. The measurement layer also enforces zero if an inconsistent status is supplied. A subsequent explicit reconciliation can switch a scenario to account-mix-reconciled. Purchasing observations do not establish account eligibility or prove a physical inventory transfer. View source mix finding restores the captured dates and location and clears the single-account filter so reference accounts remain visible. Scope uniqueness prevents another initiative for the same WAC item/account/location.
 
 Account mix CSV export includes all type totals, per-item base-unit quantities, WAC shares and percentage-point changes. Savings CSV exports retain the linked source and scenario assumptions. Account mix has View HTML and a static seed-data preview at sections/account-mix.html.
+
+## New-product review and drug hierarchy
+
+New product review groups the current-window positive purchases by canonical synthetic NDC, facility, and account. Earlier history across **all accounts** distinguishes New to facility, New to account, and Absent in prior window; history at other facilities is indicated separately. Credits alone do not create alerts. Account filters limit current candidates while preserving earlier cross-account evidence. Missing or conflicting catalog mappings enter Mapping review.
+
+The 14-record catalog uses DEMO-NDC identifiers, illustrative generic/brand/class/subclass labels, supplier items, package size, base unit, and provenance. Validation checks required metadata, unique supplier mappings, NDC conflicts, and invoice unit consistency. These are internal sample checks, not FDA validation, licensed therapeutic classification, or clinical interchangeability. Production needs an authorized reference source and data stewardship. Drug hierarchy cascades class, subclass, generic, and brand, with search and matching invoice history.
+
+Purchasing reviews save an owner, local status, note, and evidence snapshot. Evidence changes mark them stale. Create proposed initiative retains the source finding; its suggested 10% target is an editable planning assumption. Existing scoped initiatives can link the finding without changing their financial assumptions.
+
+## Reconciled account mix savings
+
+Open the sample Cefazolin WAC initiative and choose Reconcile later purchases. Review a baseline window and a later window after the effective date, select a mapped GPO/340B destination, and confirm shifted base units. Normalized source reduction, destination growth, and destination net units cap the whole-unit claim. Same product, supplier, location, and package/unit mapping are required. Sample reviewer, eligibility reference, movement reference, and note are required; these editable records are not authenticated eligibility or finance approvals.
+
+Confirmed units receive a uniform share of the destination invoice/credit pool. Measured savings = fixed source baseline cost times signed allocated units minus allocated destination net spend. The identical share applies to signed credits. Destination allocations are excluded from other same-account price savings to prevent double counting. Overlapping claims are blocked. Changes to relevant source/destination evidence, baseline, dates, mappings, or scope invalidate the snapshot, zero its measurement, and release its reservation until reconciled again. Separate finance-review snapshots retain their evidence checks.
+
+The January 2027 example supports a maximum 250 Cefazolin units for WAC to GPO. Confirming 200 yields $436.80 baseline cost, $360.00 allocated cost, and $76.80 measured sample savings. The existing GPO initiative retains $563.20 on unallocated purchasing, for $640.00 total Hospital pharmacy savings. No real purchasing transfer or savings is asserted. See WORKFLOW_REVIEW.md for the review path.
+
+## Repository
+
+Private project source: https://github.com/Kibcochran93/ozarks-pharmacy-insights-poc
+
+The published Site and GitHub use separate source histories. Deployment snapshots are synchronized by exact tracked file contents, with no live credentials or real purchasing data committed.

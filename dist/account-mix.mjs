@@ -1,9 +1,9 @@
 import {PRODUCTS,makeSampleRows} from './data.mjs';
 import {sum,moneyRound,scopeKey,rowKey,stageRows} from './domain.mjs';
 import {validateWindows,windowRows,daysBetween} from './purchasing-insights.mjs';
+import {ACCOUNT_TYPES,accountType} from './account-mappings.mjs';
+export {ACCOUNT_TYPES,accountType} from './account-mappings.mjs';
 
-export const ACCOUNT_TYPES=Object.freeze({'DEMO-HOSP-GPO':'GPO','DEMO-INF-GPO':'GPO','DEMO-COMM-STD':'Other','DEMO-HOSP-WAC':'WAC','DEMO-HOSP-340B':'340B','DEMO-INF-WAC':'WAC','DEMO-INF-340B':'340B'});
-export const accountType=account=>ACCOUNT_TYPES[account]||'Unmapped';
 export const MIX_TYPES=['WAC','GPO','340B','Other','Unmapped'];
 export const mixKey=r=>JSON.stringify([r.supplier,r.item_id,r.location]);
 export function makeMixSampleRows(){
