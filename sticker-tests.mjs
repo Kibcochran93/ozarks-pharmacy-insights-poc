@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {STICKER_TYPES,normalizePoint,layoutPoint,priorityKeys,validSticker} from './dist/sticker-board.mjs';
+const rect={left:200,top:100,width:800,height:200};
+const sample={id:'sample',type:'star',page:'overview',targetKey:'initiative:s1',x:.3,y:.4,angle:-9};
+test('sticker box supplies six distinct shapes',()=>{assert.equal(STICKER_TYPES.length,6);assert.equal(new Set(STICKER_TYPES.map(t=>t.id)).size,6);});
+test('a dropped point retains its fractional position inside the area',()=>{assert.deepEqual(normalizePoint({x:400,y:150},rect),{x:.25,y:.25});});
+test('positions stay bounded at each area edge',()=>{assert.deepEqual(normalizePoint({x:-500,y:900},rect),{x:0,y:1});});
+test('saved positions follow a resized or moved task',()=>{const p=layoutPoint(sample,{left:10,top:50,width:400,height:100});assert.deepEqual(p,{x:130,y:90});});
+test('free page stickers do not mark purchasing or savings tasks',()=>{assert.deepEqual(priorityKeys([{...sample,targetKey:null}]),[]);});
+test('several stickers on one task count as one priority',()=>{assert.deepEqual(priorityKeys([sample,{...sample,id:'second'}, {...sample,id:'third',targetKey:'purchasing:demo'}]),['initiative:s1','purchasing:demo']);});
+test('removing one of two stickers retains the task priority',()=>{const rest=[sample,{...sample,id:'second'}].filter(s=>s.id!=='sample');assert.deepEqual(priorityKeys(rest),['initiative:s1']);});
+test('invalid saved types and nonfinite positions are rejected',()=>{assert.equal(validSticker(sample),true);assert.equal(validSticker({...sample,type:'unknown'}),false);assert.equal(validSticker({...sample,x:Infinity}),false);assert.equal(validSticker({...sample,y:-1}),false);});

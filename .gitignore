@@ -1,0 +1,5 @@
+*.tar
+*.tar.gz
+node_modules/
+*.log
+.qa-tools/

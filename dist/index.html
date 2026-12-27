@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><meta name="description" content="A sample-data pharmacy purchasing and savings workspace, prepared for Ozarks Healthcare review."><title>Ozarks Pharmacy Insights · Proof of concept</title><link rel="preload" href="./fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./stickers.css"><link rel="stylesheet" href="./insights.css"><script type="module" src="./app.mjs"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M8 15l4-5 4 3 5-7"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v7m0-11v1"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5V2Zm9 0v6h5M8 12h8m-8 4h8"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-2.9-5.7 2.9 1.1-6.2-4.5-4.4 6.3-.9L12 3Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</defs></svg>
+<aside class="sidebar">
+ <a class="brand" href="#overview" aria-label="Pharmacy Insights overview"><span class="brand-icon">+</span><span>Pharmacy<span class="brand-light">Insights</span></span></a>
+ <button class="button mobile-nav-toggle" id="mobile-nav-toggle" data-action="mobile-nav" aria-controls="main-navigation" aria-expanded="false" aria-label="Toggle pharmacy navigation">Menu<svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+ <div class="workspace"><span class="workspace-avatar">OH</span><span>Ozarks Healthcare<small>Pharmacy operations</small></span><span class="workspace-chevron">⌄</span></div>
+ <p class="nav-label">WORKSPACE</p>
+ <nav aria-label="Main navigation" id="main-navigation">
+  <a href="#overview" data-nav="overview"><svg><use href="#i-grid"/></svg>Overview</a>
+  <a href="#purchasing" data-nav="purchasing"><svg><use href="#i-bag"/></svg>Purchasing analysis</a>
+  <a href="#savings" data-nav="savings"><svg><use href="#i-chart"/></svg>Savings initiatives<span id="nav-count" class="nav-count">5</span></a>
+  <a href="#integration" data-nav="integration"><svg><use href="#i-database"/></svg>Data & integration</a>
+ </nav>
+ <div class="sidebar-bottom"><div class="review-card"><span class="mini-label">REVIEW TOOLS</span><h3>Pharmacy director review</h3><p>Inspect purchasing evidence, review savings assumptions, and record feedback.</p><button class="button sidebar-button" data-action="guide">Open review guide</button></div><div class="sidebar-foot"><span class="avatar">Rx</span><span>Director workspace<small>Proof of concept · v1.0</small></span></div></div>
+</aside>
+<div class="shell">
+ <header class="topbar"><div class="breadcrumb"><span class="breadcrumb-root">Pharmacy operations</span><span class="breadcrumb-divider">/</span><strong id="crumb">Overview</strong></div><div class="topbar-right"><button id="density-toggle" class="button small density-toggle" aria-label="Toggle compact table rows" aria-pressed="false" data-action="toggle-density"><svg><use href="#i-grid"/></svg><span id="density-text">Comfortable rows</span></button><span class="sample-pill">Sample data</span><button class="icon-button" aria-label="Open review guide" data-action="guide"><svg><use href="#i-info"/></svg></button><span class="top-avatar">OH</span></div></header>
+ <main id="main" tabindex="-1"></main>
+ <footer><span>Ozarks Healthcare review prototype <span class="footer-separator">·</span> All prices, accounts, and outcomes are synthetic.</span><div class="save-controls"><button id="undo-button" class="text-button" data-action="undo" disabled>Undo last change</button><span id="save-status">Changes stay in this browser</span></div></footer>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p>This interactive prototype requires JavaScript.</p></noscript>
+</body></html>
